@@ -170,6 +170,75 @@ int front() {
 void pop() { front(); out.pop(); }</code></pre><p>Один вызов front может переложить много элементов. Однако каждый элемент попадает в стек входа один раз и переносится в выход не более одного раза. Поэтому последовательность операций занимает линейное время от их числа, а стоимость одной операции амортизированно O(1). Непустоту нужно проверять по обоим стекам.</p><p>Стек с суммой хранит вместе с каждым элементом сумму до него включительно. При добавлении x новая сумма равна предыдущей плюс x, при удалении вершины исчезает и соответствующая сумма. Так сумма текущего стека доступна за O(1); проверь диапазон типа суммы.</p>`],
 ['stress','Стресс-тестирование решения',`<p>Напиши два решения одной задачи: простое корректное для маленьких входов и проверяемое быстрое. Генерируй маленькие случайные тесты, запускай оба решения и сравнивай ответы. При расхождении сохрани вход, чтобы воспроизвести ошибку.</p><ol><li>Задай ограничения генератора, включая пустые случаи, повторы и границы.</li><li>Сравни решения на тысячах тестов с фиксированным seed.</li><li>При несовпадении выведи вход и оба результата, уменьши пример вручную.</li><li>После исправления повтори тесты и проверь большие случаи отдельно на время.</li></ol><p>Случайные тесты находят ошибки, но не доказывают корректность. Время измеряют на подходящих больших входах: скорость зависит от машины, компилятора и констант.</p>`]);
 
+const hiddenChapters = new Set(['hash','vector-detail','struct','iterator-detail','walkthrough','algorithms','reverse-iterators','recursion','array-queue','container-choice']);
+for(let i=chapters.length-1;i>=0;--i) if(hiddenChapters.has(chapters[i][0])) chapters.splice(i,1);
+function revise(id,title,body){const c=chapters.find(x=>x[0]===id);if(c){c[1]=title;c[2]=body;}}
+revise('io','Ввод и вывод',`<p>Ускорение ввода <b>необязательно</b>. Оно бывает полезно при большом количестве чисел.</p><pre><code>ios::sync_with_stdio(false);
+cin.tie(nullptr);
+int n; cin &gt;&gt; n;
+cout &lt;&lt; n &lt;&lt; '\\n';</code></pre><p>Первая строка отключает синхронизацию потоков C и C++, вторая убирает автоматический сброс cout перед чтением cin. <code>'\\n'</code> переводит строку. <code>endl</code> дополнительно сбрасывает буфер; в интерактивной задаче сброс может потребоваться.</p>`);
+revise('vector','Вектор и его операции',`<p>Вектор хранит последовательность. Индексация начинается с нуля, доступ по индексу занимает O(1).</p><pre><code>vector&lt;int&gt; a = {4, 7, 2};
+a.push_back(9); // a: 4 7 2 9
+cout &lt;&lt; a[0];   // вывод: 4
+cout &lt;&lt; a.back(); // вывод: 9
+a.pop_back();    // a: 4 7 2
+cout &lt;&lt; a.size(); // вывод: 3
+a.assign(4, 5); // a: 5 5 5 5</code></pre><p><code>assign(4, 5)</code> заменяет содержимое четырьмя пятёрками. <code>back()</code> и <code>pop_back()</code> вызывают только у непустого вектора.</p><h3>Копия и ссылка</h3><pre><code>vector&lt;int&gt; a = {2, 3};
+for (auto x : a) x *= 10; // a: 2 3
+for (auto&amp; x : a) x *= 10; // a: 20 30
+for (const auto&amp; x : a) cout &lt;&lt; x &lt;&lt; ' '; // 20 30</code></pre><p><code>auto x</code> создаёт копию. <code>auto&amp; x</code> позволяет изменить элемент. <code>const auto&amp; x</code> читает по ссылке без копирования и запрещает менять элемент через x. Это полезно для строк и больших объектов.</p>`);
+revise('iterators','Итераторы вектора',`<p>У вектора <code>begin()</code> указывает на первый элемент, а <code>end()</code> — на позицию после последнего.</p><div class="iterator-diagram" role="img" aria-label="Вектор 4, 7, 2: begin указывает на 4, end за последним элементом"><span><b>begin()</b> ↓<br>4</span><span><br>7</span><span><br>2</span><span class="outside"><b>end()</b> ↓<br>за массивом</span></div><pre><code>vector&lt;int&gt; a = {4, 7, 2};
+auto it = a.begin();
+cout &lt;&lt; *it; // 4
+cout &lt;&lt; *(it + 2); // 2
+cout &lt;&lt; a.end() - a.begin(); // 3</code></pre><p>У вектора итератор можно сдвигать на число позиций и вычитать два итератора одного вектора. Сам <code>end()</code> разыменовывать нельзя.</p>`);
+revise('sort','Сортировка и компаратор',`<pre><code>vector&lt;int&gt; a = {5, 2, 5, -1};
+sort(a.begin(), a.end()); // -1 2 5 5
+reverse(a.begin(), a.end()); // 5 5 2 -1</code></pre><p>Для своего порядка зададим компаратор:</p><pre><code>bool earlier(int a, int b) { return a &gt; b; }
+// a = {4, 1, 3}
+sort(a.begin(), a.end(), earlier); // 4 3 1</code></pre><p><code>earlier(a,b)</code> возвращает true, если a должен стоять раньше b. Например, earlier(4,1) = true, earlier(1,4) = false, earlier(4,4) = false. Использовать <code>&gt;=</code> нельзя.</p><h3>Пары</h3><pre><code>vector&lt;pair&lt;int,int&gt;&gt; p = {{2,1}, {1,9}, {1,3}};
+sort(p.begin(), p.end()); // (1,3), (1,9), (2,1)</code></pre><p>Сначала сравниваются первые элементы. Если они равны, сравниваются вторые. Для struct тоже можно задать правило сравнения.</p>`);
+revise('search','lower_bound и upper_bound',`<p>Вектор должен быть отсортирован по возрастанию. <code>lower_bound</code> возвращает итератор на первый элемент <b>не меньше</b> x, <code>upper_bound</code> — на первый элемент <b>больше</b> x.</p><pre><code>vector&lt;int&gt; a = {1, 2, 2, 2, 5};
+auto lo = lower_bound(a.begin(), a.end(), 2);
+auto hi = upper_bound(a.begin(), a.end(), 2);
+cout &lt;&lt; lo - a.begin(); // 1
+cout &lt;&lt; hi - a.begin(); // 4
+cout &lt;&lt; hi - lo; // 3
+auto p = lower_bound(a.begin(), a.end(), 4);
+cout &lt;&lt; *p; // 5
+auto q = lower_bound(a.begin(), a.end(), 7);
+// q == a.end()</code></pre><p>Перед разыменованием проверь, что итератор не равен end(). В отсортированном векторе поиск занимает O(log n). В неотсортированном нужный результат не гарантирован. Один обычный проход занимает O(n).</p>`);
+revise('unique','Удаление повторов',`<pre><code>vector&lt;int&gt; a = {2, 1, 2, 1, 3};
+sort(a.begin(), a.end()); // 1 1 2 2 3
+auto last = unique(a.begin(), a.end());
+// до last: 1 2 3; размер всё ещё 5
+a.erase(last, a.end()); // a: 1 2 3, размер 3</code></pre><p>unique сдвигает разные соседние элементы в начало и возвращает новую границу. Значения за ней не используют. erase удаляет хвост. Сортировка ставит одинаковые элементы рядом.</p>`);
+revise('linear','Стек, очередь и дек',`<p>Стек выдаёт последним добавленный элемент. Очередь выдаёт первым добавленный.</p><pre><code>stack&lt;int&gt; s;
+s.push(3); s.push(8); // стек: 3, 8 сверху
+cout &lt;&lt; s.top(); // 8
+s.pop(); // остался 3
+queue&lt;int&gt; q;
+q.push(3); q.push(8); // очередь: 3 8
+cout &lt;&lt; q.front(); // 3
+q.pop(); // очередь: 8
+cout &lt;&lt; q.front(); // 8</code></pre><p>Дек поддерживает операции с двух концов.</p><pre><code>deque&lt;int&gt; d;
+d.push_back(3); // 3
+d.push_front(1); // 1 3
+d.push_back(5); // 1 3 5
+cout &lt;&lt; d.front() &lt;&lt; ' ' &lt;&lt; d.back(); // 1 5
+d.pop_front(); // 3 5
+d.pop_back(); // 3</code></pre><p>Перед чтением или удалением проверяй empty(). pop() удаляет элемент и не возвращает его значение.</p>`);
+revise('heap','Очередь с приоритетом',`<p><code>priority_queue&lt;int&gt;</code> позволяет получать максимум через top(). Остальные элементы внутри не обязаны быть отсортированы.</p><pre><code>priority_queue&lt;int&gt; q;
+q.push(4); q.push(9); q.push(2);
+cout &lt;&lt; q.top(); // 9
+q.pop(); // удалили 9
+cout &lt;&lt; q.top(); // 4
+q.push(7);
+cout &lt;&lt; q.top(); // 7
+q.pop();
+cout &lt;&lt; q.top(); // 4</code></pre><p>Перед top() и pop() проверяй empty(). Чтение максимума O(1), число сравнений при вставке и извлечении O(log n).</p>`);
+const practice=chapters.find(c=>c[0]==='practice');if(practice)practice[2]=`<ol><li>Отсортируй числа и выведи различные значения.</li><li>Найди число вхождений через lower_bound и upper_bound.</li><li>Обработай добавление числа и удаление максимума.</li></ol>`;
+
 const content=document.querySelector('#content'), nav=document.querySelector('#nav');
 for (const [id,title,body] of chapters) { const section=document.createElement('section');section.className='chapter';section.id=id;section.innerHTML=`<h2>${title}</h2>${body}`;content.append(section);const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a); }
 const theme=document.querySelector('#theme');try{document.documentElement.dataset.theme=localStorage.getItem('stl-theme')||'light'}catch(e){}theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('stl-theme',next)}catch(e){}});
