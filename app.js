@@ -125,6 +125,28 @@ if (it != a.end()) cout &lt;&lt; *it;
 long long sum = accumulate(a.begin(), a.end(), 0LL);
 int twos = count(a.begin(), a.end(), 2);</code></pre><p>Начальное значение <code>0LL</code> задаёт тип промежуточной суммы. При <code>0</code> суммирование int может переполниться ещё до сохранения в long long. Каждый показанный алгоритм делает линейное число операций.</p><p><code>shuffle(a.begin(), a.end(), rng)</code> перемешивает элементы с генератором; зафиксированный seed даёт воспроизводимые эксперименты. Генератор не делает алгоритм криптографически безопасным.</p>`]);
 
+chapters.splice(chapters.length-1,0,
+['walkthrough','Разбор: частоты и поиск',`<p>Пусть дан массив из n чисел, затем q запросов: для каждого x нужно узнать, сколько раз оно встречается. Один полный проход для каждого запроса стоит O(nq). Посмотрим, как изменится работа при предварительной обработке.</p><h3>Способ 1: сортировка и границы</h3><pre><code>sort(a.begin(), a.end());
+while (q--) {
+    int x; cin &gt;&gt; x;
+    auto first = lower_bound(a.begin(), a.end(), x);
+    auto last = upper_bound(a.begin(), a.end(), x);
+    cout &lt;&lt; last - first &lt;&lt; '\\n';
+}</code></pre><p>Одинаковые элементы стоят подряд. Первый итератор указывает на начало блока, второй — на позицию сразу за блоком. Разность даёт число элементов; если x отсутствует, границы совпадают. Время: O(n log n + q log n), память зависит от реализации сортировки.</p><h3>Способ 2: карта частот</h3><pre><code>map&lt;int, int&gt; count;
+for (int x : a) ++count[x];
+auto it = count.find(x);
+cout &lt;&lt; (it == count.end() ? 0 : it-&gt;second);</code></pre><p>Каждая вставка и поиск стоят O(log m), где m — число различных ключей. Если порядок не нужен, unordered_map даёт среднюю O(1) на операцию, но худший случай остаётся линейным.</p>`],
+['vector-detail','Вектор: как растёт память',`<p>Представь, что размер — число занятых ячеек, а вместимость — число ячеек выделенного блока. После <code>vector&lt;int&gt; a; a.reserve(8);</code> размер всё ещё равен нулю. Вызов <code>a.push_back(7)</code> создаёт первый элемент; только теперь допустим <code>a[0]</code>.</p><p>Если при заполнении блока требуется расширение, вектор выделяет новый блок, переносит старые элементы и освобождает прежний. Адреса меняются. Не сохраняй итератор через добавление, которое может вызвать перевыделение.</p><pre><code>vector&lt;int&gt; a;
+a.reserve(100);
+for (int i = 0; i &lt; 100; ++i) a.push_back(i);
+// До превышения вместимости перевыделения не потребуется.</code></pre><p>Почему средняя цена добавления константная? В модели удвоения при последовательном росте переносится 1 + 2 + 4 + … + 2ᵏ элементов. Эта сумма меньше 2·2ᵏ. Поэтому на N добавлений приходится O(N) переносов. Стандарт требует амортизированную оценку, но не фиксирует точный коэффициент роста.</p>`],
+['iterator-detail','Итераторы: границы и изменения',`<p>Диапазон [first, last) включает first и не включает last. В векторе <code>a.begin()+2</code> указывает на третий элемент, а <code>a.end()</code> — за последним. Для сортировки элементов с индексами 2, 3 и 4 используй <code>sort(a.begin()+2, a.begin()+5)</code>.</p><p>Удаление сдвигает элементы и может сделать старые итераторы недействительными. Надёжный способ удалить подходящие элементы в цикле по вектору — использовать возвращённый erase итератор:</p><pre><code>for (auto it = a.begin(); it != a.end(); ) {
+    if (*it &lt; 0) it = a.erase(it);
+    else ++it;
+}</code></pre><p>Для вектора каждое удаление из середины сдвигает хвост, поэтому такой цикл может стоить O(n²). Для массового удаления предпочтителен erase-remove:</p><pre><code>a.erase(remove_if(a.begin(), a.end(),
+                  [](int x) { return x &lt; 0; }), a.end());</code></pre><p><code>remove_if</code> переставляет оставляемые элементы в начало и возвращает новую границу; <code>erase</code> действительно сокращает вектор. В сумме это O(n).</p>`],
+['container-choice','Как выбрать контейнер',`<table><tr><th>Что нужно</th><th>Выбор</th><th>Причина</th></tr><tr><td>Индексация и обход подряд</td><td>vector</td><td>Доступ по индексу O(1), элементы лежат подряд.</td></tr><tr><td>Различные значения в порядке</td><td>set</td><td>Поиск, вставка и удаление O(log n), доступна граница.</td></tr><tr><td>Частоты с упорядоченными ключами</td><td>map</td><td>У ключа есть значение; обход в порядке ключей.</td></tr><tr><td>Извлекать максимум</td><td>priority_queue</td><td>Верх O(1), вставка и извлечение O(log n).</td></tr><tr><td>FIFO</td><td>queue</td><td>Вставляем в конец, извлекаем из начала.</td></tr></table><p>Выбор зависит от набора операций. Куча быстро выдаёт максимум, но не предоставляет быстрый поиск произвольного элемента. Вектор хорошо индексируется, но частые вставки в начало требуют сдвигов.</p>`]);
+
 const content=document.querySelector('#content'), nav=document.querySelector('#nav');
 for (const [id,title,body] of chapters) { const section=document.createElement('section');section.className='chapter';section.id=id;section.innerHTML=`<h2>${title}</h2>${body}`;content.append(section);const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a); }
 const theme=document.querySelector('#theme');try{document.documentElement.dataset.theme=localStorage.getItem('stl-theme')||'light'}catch(e){}theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('stl-theme',next)}catch(e){}});
