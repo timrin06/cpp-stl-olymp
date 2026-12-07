@@ -239,6 +239,25 @@ q.pop();
 cout &lt;&lt; q.top(); // 4</code></pre><p>Перед top() и pop() проверяй empty(). Чтение максимума O(1), число сравнений при вставке и извлечении O(log n).</p>`);
 const practice=chapters.find(c=>c[0]==='practice');if(practice)practice[2]=`<ol><li>Отсортируй числа и выведи различные значения.</li><li>Найди число вхождений через lower_bound и upper_bound.</li><li>Обработай добавление числа и удаление максимума.</li></ol>`;
 
+const inputDetails = chapters.find(c => c[0] === 'input-details');
+inputDetails[1] = 'Ввод до конца файла и вывод дробных чисел';
+inputDetails[2] = `<p>Когда количество чисел неизвестно, читай их до конца ввода:</p><pre><code>int x;
+while (cin &gt;&gt; x) {
+    cout &lt;&lt; x &lt;&lt; '\\n';
+}</code></pre><p>Например, при вводе <code>3 8 5</code> программа выведет эти числа, каждое с новой строки. Чтение заканчивается, когда чисел больше нет.</p><h3>Три знака после точки</h3><p>Для вывода вещественного числа с тремя знаками после точки используй <code>fixed</code> и <code>setprecision(3)</code> из заголовка <code>&lt;iomanip&gt;</code>:</p><pre><code>#include &lt;iomanip&gt;
+cout &lt;&lt; fixed &lt;&lt; setprecision(3);
+cout &lt;&lt; 2.5 &lt;&lt; '\\n';    // 2.500
+cout &lt;&lt; 7.1234 &lt;&lt; '\\n'; // 7.123</code></pre><p>Формат действует и на следующие выводы. Число при выводе округляется до выбранной точности.</p>`;
+const optionalIds = ['permutation','debug','bit','stacks-queue','stress'];
+chapters.splice(chapters.indexOf(inputDetails), 1);
+chapters.splice(chapters.findIndex(c => c[0] === 'permutation'), 0, inputDetails);
+for (const id of optionalIds) {
+  const chapter = chapters.find(c => c[0] === id);
+  if (chapter && !chapter[1].includes('необязательно')) chapter[1] += ' · необязательно';
+}
+const practiceIndex = chapters.findIndex(c => c[0] === 'practice');
+if (practiceIndex !== -1) chapters.splice(practiceIndex, 1);
+
 const content=document.querySelector('#content'), nav=document.querySelector('#nav');
 for (const [id,title,body] of chapters) { const section=document.createElement('section');section.className='chapter';section.id=id;section.innerHTML=`<h2>${title}</h2>${body}`;content.append(section);const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a); }
 const theme=document.querySelector('#theme');try{document.documentElement.dataset.theme=localStorage.getItem('stl-theme')||'light'}catch(e){}theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('stl-theme',next)}catch(e){}});
