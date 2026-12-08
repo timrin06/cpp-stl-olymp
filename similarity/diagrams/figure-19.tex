@@ -1,0 +1,9 @@
+\documentclass[tikz,border=10pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[line cap=round]
+\coordinate (A) at (0,0);\coordinate (M) at (2,0);\coordinate (N) at (5,0);\coordinate (B) at (9,0);
+\draw[thick] (A)--(B);
+\foreach \p/\pos in {A/below,M/below,N/below,B/below}{\fill (\p) circle (1.4pt);\node[\pos] at (\p) {$\p$};}
+\node[above] at (1,0) {$2x$};\node[above] at (3.5,0) {$3x$};\node[above] at (7,0) {$4x$};
+\end{tikzpicture}
+\end{document}
