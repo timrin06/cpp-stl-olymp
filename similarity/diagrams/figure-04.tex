@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=0.018cm,y=-0.018cm,line width=0.55pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (500.0,300.0);
+\draw (190,25) -- (40,250);
+\draw (40,250) -- (460,250);
+\draw (460,250) -- (190,25);
+\draw (190,25) -- (270,250);
+\draw (190,25) -- (190,250);
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (185,20) {$ A $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (20,275) {$ B $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (465,275) {$ C $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (265,275) {$ D $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (180,275) {$ H $};
+\draw (190,236) -- (204,236);
+\draw (204,236) -- (204,250);
+\fill (190.00,25.00) circle[radius=2.3];
+\fill (40.00,250.00) circle[radius=2.3];
+\fill (460.00,250.00) circle[radius=2.3];
+\fill (270.00,250.00) circle[radius=2.3];
+\fill (190.00,250.00) circle[radius=2.3];
+\end{tikzpicture}
+\end{document}

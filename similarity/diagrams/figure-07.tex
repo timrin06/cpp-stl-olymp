@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=0.018cm,y=-0.018cm,line width=0.55pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (500.0,290.0);
+\draw (50,240) -- (150,60);
+\draw (150,60) -- (300,60);
+\draw (300,60) -- (450,240);
+\draw (450,240) -- (50,240);
+\draw (50,240) -- (300,60);
+\draw (150,60) -- (450,240);
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (27,265) {$ A $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (130,50) {$ B $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (300,50) {$ C $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (455,265) {$ D $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (236,105) {$ O $};
+\draw (323,245) -- (330,240);
+\draw (330,240) -- (323,235);
+\draw (248,65) -- (255,60);
+\draw (255,60) -- (248,55);
+\fill (50.00,240.00) circle[radius=2.3];
+\fill (150.00,60.00) circle[radius=2.3];
+\fill (300.00,60.00) circle[radius=2.3];
+\fill (450.00,240.00) circle[radius=2.3];
+\fill (231.82,109.09) circle[radius=2.3];
+\end{tikzpicture}
+\end{document}

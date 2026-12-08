@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=0.018cm,y=-0.018cm,line width=0.55pt,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (620.0,250.0);
+\draw (30,210) -- (300,210);
+\draw (300,210) -- (120,25);
+\draw (120,25) -- (30,210);
+\draw (350,210) -- (530,210);
+\draw (530,210) -- (410,86.67);
+\draw (410,86.67) -- (350,210);
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (12,236) {$ A $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (302,236) {$ B $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (112,20) {$ C $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (335,236) {$ D $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (533,236) {$ E $};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (405,80) {$ F $};
+\draw (57,210) .. controls (57,199.6836) and (51.0872,190.2325) .. (41.81,185.72);
+\draw (377,210) .. controls (377,199.6836) and (371.0872,190.2325) .. (361.81,185.72);
+\draw (277,210) .. controls (277.001,203.7951) and (279.513,197.8473) .. (283.96,193.52);
+\draw (272,210) .. controls (271.9985,202.4441) and (275.0555,195.2003) .. (280.47,189.93);
+\draw (507,210) .. controls (507.001,203.7951) and (509.513,197.8473) .. (513.96,193.52);
+\draw (502,210) .. controls (501.9985,202.4441) and (505.0555,195.2003) .. (510.47,189.93);
+\fill (30.00,210.00) circle[radius=2.3];
+\fill (300.00,210.00) circle[radius=2.3];
+\fill (120.00,25.00) circle[radius=2.3];
+\fill (350.00,210.00) circle[radius=2.3];
+\fill (530.00,210.00) circle[radius=2.3];
+\fill (410.00,86.67) circle[radius=2.3];
+\end{tikzpicture}
+\end{document}
