@@ -1645,7 +1645,7 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 
 <hr>
 <h2 id="homework-stl">Разбор домашней работы по STL</h2>
-<p>Задачи расположены в том же порядке, что и в домашнем задании. Приведён текст из присланного конспекта. Комментарии к коду добавлены отдельно; таймкоды убраны.</p>
+<p>Задачи расположены в том же порядке, что и в домашнем задании. Текст и код разборов взяты из присланного конспекта; таймкоды убраны. Отличия от условий домашней работы отмечены отдельно.</p>
 <div class="note">Если полный разбор отсутствует в присланных файлах, это отмечено у задачи. У некоторых похожих задач формат ввода может различаться.</div>
 <h3>Контест «STL»</h3>
 <h3 id="homework-synonyms">A. Словарь синонимов</h3>
@@ -1671,30 +1671,24 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <p>Правильная скобочная последовательность (ПСП) определяется так: пустая — ПСП; если $S$ — ПСП, то и $(S)$, $[S]$, $\{S\}$ — ПСП (тип открывающей и закрывающей скобки совпадает); конкатенация ПСП — тоже ПСП. Нужно проверить, является ли заданная строка из скобок трёх видов ПСП.</p>
 <p><strong>Решение — стек.</strong> Идём слева направо. Открывающую скобку кладём в стек. На закрывающей: стек должен быть непуст, а на вершине — открывающая скобка того же типа; тогда снимаем её. Иначе ответ «нет» (можно сразу остановиться). В конце стек обязан быть пуст — иначе остались непарные открывающие.</p>
 <div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="t">bool</span> <span class="f">isBalanced</span>(<span class="k">const</span> <span class="t">string</span>&amp; s) {
-    <span class="c" data-comment-added="1">// В стеке остаются открывающие скобки, для которых ещё не найдена пара.</span>
     <span class="t">stack</span>&lt;<span class="t">char</span>&gt; st;
     <span class="k">for</span> (<span class="t">char</span> c : s) {
-        <span class="c" data-comment-added="1">// Открывающую скобку ждём закрыть позднее.</span>
         <span class="k">if</span> (c == <span class="s">'('</span> || c == <span class="s">'['</span> || c == <span class="s">'{'</span>) st.<span class="f">push</span>(c);
         <span class="k">else</span> {
-            <span class="c" data-comment-added="1">// Закрывающей скобке нужна пара; при пустом стеке её нет.</span>
             <span class="k">if</span> (st.<span class="f">empty</span>()) <span class="k">return</span> <span class="k">false</span>;
-            <span class="c" data-comment-added="1">// Пара должна закрывать последнюю ещё не закрытую скобку.</span>
             <span class="t">char</span> o = st.<span class="f">top</span>();
             <span class="k">if</span> ((c == <span class="s">')'</span> &amp;&amp; o != <span class="s">'('</span>) || (c == <span class="s">']'</span> &amp;&amp; o != <span class="s">'['</span>) || (c == <span class="s">'}'</span> &amp;&amp; o != <span class="s">'{'</span>)) <span class="k">return</span> <span class="k">false</span>;
-            <span class="c" data-comment-added="1">// Пара найдена: удаляем открывающую скобку из стека.</span>
             st.<span class="f">pop</span>();
         }
     }
-    <span class="c" data-comment-added="1">// Если в стеке что-то осталось, эти скобки не закрыты.</span>
-    <span class="c" data-comment-added="1">// Предполагается, что строка содержит только символы скобок.</span>
     <span class="k">return</span> st.<span class="f">empty</span>();
 }</code></pre></div>
 <div class="warn"><span class="lbl">Типичная ошибка</span><br>
 Нельзя «сопоставлять первую скобку с последней»: парной к первой открывающей может быть не последняя закрывающая, например в <code>[[]]()</code> (пример с доски): первой скобке <code>[</code> соответствует четвёртая, а не последняя.</div>
 
 <h3 id="homework-postfix">Контейнеры, C. Постфиксная запись</h3>
-<div class="note"><strong>Формат ввода:</strong> здесь рассматриваются строковые токены. В одном из доступных условий задачи операции заданы числами; чтение входа может отличаться.</div>
+<div class="note"><strong>Примечание:</strong> формат ввода в разборе может отличаться от условия домашней задачи.</div>
+
 <p>В <strong>постфиксной записи</strong> сначала идут числа, затем операция, которая применяется к двум последним числам. Например, <code>8 9 + 1 7 - *</code> означает: $8+9=17$, затем $1-7=-6$, затем $17\cdot(-6)=-102$. Запись гарантированно корректна, нужно вычислить значение.</p>
 <figure class="viz"><svg viewBox="0 0 760 280" role="img" aria-label="Разбор постфиксной записи 8 9 + 1 7 - *" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="760" height="280" rx="14" fill="#141a24"/>
@@ -1720,31 +1714,24 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <text x="430" y="82" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#ffff00">1 − 7 = −6</text>
 <path d="M150.0,172 Q360.0,232 570.0,172" fill="none" stroke="#c78bff" stroke-width="2.5"/>
 <text x="360" y="254" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#c78bff" font-weight="700">17 · (−6) = −102</text>
-</svg><figcaption> Доска (перерисовано): 8 9 + 1 7 - *: 8+9=17, 1−7=−6, 17·(−6)=−102.</figcaption></figure>
+</svg><figcaption>Доска (перерисовано): 8 9 + 1 7 - *: 8+9=17, 1−7=−6, 17·(−6)=−102.</figcaption></figure>
 <p><strong>Решение — стек чисел.</strong> Читаем токены как строки. Если токен — число, кладём его в стек. Если операция — снимаем два верхних числа $x$ (более раннее) и $y$ (более позднее), применяем операцию ($x+y$, $x-y$, $x\cdot y$) и кладём результат обратно.</p>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="c" data-comment-added="1">// В стеке лежат результаты уже обработанных частей выражения.</span>
-<span class="t">stack</span>&lt;<span class="t">long</span> <span class="t">long</span>&gt; st;
+<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="t">stack</span>&lt;<span class="t">long</span> <span class="t">long</span>&gt; st;
 <span class="t">string</span> t;
-<span class="c" data-comment-added="1">// Вход состоит из токенов: чисел и операций, разделённых пробелами.</span>
 <span class="k">while</span> (cin &gt;&gt; t) {
     <span class="k">if</span> (t == <span class="s">"+"</span> || t == <span class="s">"-"</span> || t == <span class="s">"*"</span>) {
-        <span class="c" data-comment-added="1">// Сначала снимаем правый операнд, затем левый; это важно для вычитания.</span>
         <span class="t">long</span> <span class="t">long</span> y = st.<span class="f">top</span>(); st.<span class="f">pop</span>();
         <span class="t">long</span> <span class="t">long</span> x = st.<span class="f">top</span>(); st.<span class="f">pop</span>();      <span class="c">// x — более раннее число</span>
-        <span class="c" data-comment-added="1">// Результат заменяет два операнда и может участвовать в следующей операции.</span>
         <span class="k">if</span> (t == <span class="s">"+"</span>) st.<span class="f">push</span>(x + y);
         <span class="k">else</span> <span class="k">if</span> (t == <span class="s">"-"</span>) st.<span class="f">push</span>(x - y);
         <span class="k">else</span> st.<span class="f">push</span>(x * y);
     } <span class="k">else</span> {
-        <span class="c" data-comment-added="1">// stoi принимает число в диапазоне int, хотя стек хранит long long.</span>
         st.<span class="f">push</span>(<span class="f">stoi</span>(t));                       <span class="c">// строка → число</span>
     }
 }
-<span class="c" data-comment-added="1">// Предполагается корректное выражение: операндов хватает и в конце остаётся один результат.</span>
 cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <div class="note"><span class="lbl">Перевод строки в число</span><br>
 В C++ нельзя написать <code>int(s)</code> для строки — будет ошибка компиляции (как в Python). Используйте <code>stoi</code> (в <code>int</code>), <code>stoll</code> (в <code>long long</code>, если числа могут быть больше $10^9$), <code>stod</code> (в <code>double</code>). Подробности — на cppreference.</div>
-
 
 <h3 id="homework-hairdresser">H. Марсианская парикмахерская</h3>
 <p>Разбор найден в другом конспекте, но его HTML-файл пока не приложен; дословный текст не добавлен.</p>
@@ -1758,7 +1745,7 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <li><code>*</code>: <code>right.push_front(x)</code> — это ровно середина; затем то же выравнивание.</li>
 </ul>
 <figure class="viz"><svg viewBox="0 0 760 364" role="img" aria-label="Два дека left и right и операции минус, плюс и звёздочка" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="dq-g-hw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#83c167"/></marker><marker id="dq-o-hw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8c1a"/></marker><marker id="dq-r-hw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fc6255"/></marker><marker id="dq-b-hw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58c4dd"/></marker></defs>
+<defs><marker id="dq-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#83c167"/></marker><marker id="dq-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff8c1a"/></marker><marker id="dq-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fc6255"/></marker><marker id="dq-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58c4dd"/></marker></defs>
 <rect x="0" y="0" width="760" height="364" rx="14" fill="#141a24"/>
 <text x="32" y="34" text-anchor="start" font-family="sans-serif" font-size="18" fill="#dfe7f1" font-weight="700">F: очередь как два дека</text>
 <text x="32" y="58" text-anchor="start" font-family="sans-serif" font-size="14" fill="#9aa4b2">left — первая (большая) половина, right — вторая; |left| = |right| или |right| + 1.</text>
@@ -1772,35 +1759,28 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <text x="181" y="216" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#58c4dd" font-weight="700">left</text>
 <text x="465" y="216" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#c78bff" font-weight="700">right</text>
 <line x1="325.0" y1="142.0" x2="325.0" y2="202.0" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 4"/>
-<line x1="73.0" y1="136.0" x2="73.0" y2="90.0" stroke="#fc6255" stroke-width="2.5" marker-end="url(#dq-r-hw)" stroke-linecap="round"/>
+<line x1="73.0" y1="136.0" x2="73.0" y2="90.0" stroke="#fc6255" stroke-width="2.5" marker-end="url(#dq-r)" stroke-linecap="round"/>
 <text x="73" y="80" text-anchor="start" font-family="sans-serif" font-size="14" fill="#fc6255">−  left.pop_front()</text>
-<line x1="393.0" y1="90.0" x2="393.0" y2="136.0" stroke="#ff8c1a" stroke-width="2.5" marker-end="url(#dq-o-hw)" stroke-linecap="round"/>
+<line x1="393.0" y1="90.0" x2="393.0" y2="136.0" stroke="#ff8c1a" stroke-width="2.5" marker-end="url(#dq-o)" stroke-linecap="round"/>
 <text x="393" y="80" text-anchor="start" font-family="sans-serif" font-size="14" fill="#ff8c1a">*  right.push_front(x)</text>
-<line x1="616.0" y1="172.0" x2="572.0" y2="172.0" stroke="#83c167" stroke-width="2.5" marker-end="url(#dq-g-hw)" stroke-linecap="round"/>
+<line x1="616.0" y1="172.0" x2="572.0" y2="172.0" stroke="#83c167" stroke-width="2.5" marker-end="url(#dq-g)" stroke-linecap="round"/>
 <text x="622" y="164" text-anchor="start" font-family="sans-serif" font-size="16" fill="#83c167" font-weight="700">+</text>
 <text x="622" y="190" text-anchor="start" font-family="sans-serif" font-size="13" fill="#83c167">right.push_back(x)</text>
-<path d="M393,230 Q344.0,300 288,202" fill="none" stroke="#58c4dd" stroke-width="2.5" marker-end="url(#dq-b-hw)" stroke-dasharray="7 5"/>
+<path d="M393,230 Q344.0,300 288,202" fill="none" stroke="#58c4dd" stroke-width="2.5" marker-end="url(#dq-b)" stroke-dasharray="7 5"/>
 <text x="380" y="290" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#58c4dd">если |left| &lt; |right|: первый из right → в конец left</text>
 <text x="32" y="340" text-anchor="start" font-family="sans-serif" font-size="14" fill="#9aa4b2">После каждой операции вызываем это выравнивание; на каждый запрос — O(1) работы с деками.</text>
-</svg><figcaption> Доска (перерисовано): два дека left и right; операции «−», «+», «*» и выравнивание.</figcaption></figure>
+</svg><figcaption>Доска (перерисовано): два дека left и right; операции «−», «+», «*» и выравнивание.</figcaption></figure>
 
 <div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="k">struct</span> Goblins {
-    <span class="c" data-comment-added="1">// Вся очередь — это L, за которой идёт R; их граница обозначает середину.</span>
     <span class="t">deque</span>&lt;<span class="t">int</span>&gt; L, R;                       <span class="c">// L — первая половина (не меньше R), R — вторая</span>
-    <span class="c" data-comment-added="1">// После каждой операции размер L равен размеру R или на единицу больше.</span>
     <span class="t">void</span> <span class="f">fix</span>() {                           <span class="c">// восстанавливаем |L| = |R| или |L| = |R| + 1</span>
-        <span class="c" data-comment-added="1">// После разрешённых операций R может стать больше L только на один элемент.</span>
         <span class="k">if</span> (R.<span class="f">size</span>() &gt; L.<span class="f">size</span>()) { L.<span class="f">push_back</span>(R.<span class="f">front</span>()); R.<span class="f">pop_front</span>(); }
     }
-    <span class="c" data-comment-added="1">// Добавление в конец ставит элемент после всех остальных.</span>
     <span class="t">void</span> <span class="f">plus</span>(<span class="t">int</span> x)  { R.<span class="f">push_back</span>(x);  <span class="f">fix</span>(); }   <span class="c">// в конец</span>
-    <span class="c" data-comment-added="1">// Добавление в середину: вставляем x в начало R, сразу после L.</span>
     <span class="t">void</span> <span class="f">star</span>(<span class="t">int</span> x)  { R.<span class="f">push_front</span>(x); <span class="f">fix</span>(); }   <span class="c">// в середину</span>
-    <span class="c" data-comment-added="1">// Удаление допустимо только при непустой очереди; fix восстанавливает баланс.</span>
     <span class="t">int</span>  <span class="f">minus</span>()      { <span class="t">int</span> x = L.<span class="f">front</span>(); L.<span class="f">pop_front</span>(); <span class="f">fix</span>(); <span class="k">return</span> x; }  <span class="c">// первый уходит</span>
 };</code></pre></div>
 <p>Каждый запрос — $O(1)$, всё решение линейно. Встроенная операция вставки в середину вектора работала бы за $O(n)$ на запрос. (При разборе вставки «в конец» лектор сначала оговорилась и тут же поправилась: для «+» — <code>right.push_back</code>, для «*» — <code>right.push_front</code>, как выше. )</p>
-
 
 <h3>Контест «Бинарный поиск»</h3>
 <h3 id="homework-nearest">B. Приближённый двоичный поиск</h3>
