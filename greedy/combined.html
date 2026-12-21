@@ -801,6 +801,28 @@ html[data-look="paper"] .look-toggle{border-radius:6px}
 }
 </style>
 <script>(function(){try{var l=localStorage.getItem("conspectusLook")||"book";document.documentElement.setAttribute("data-look",l)}catch(e){document.documentElement.setAttribute("data-look","book")}})();</script>
+<style>
+.stl-hw{--hw-border:1px solid var(--line);overflow-wrap:anywhere}
+.stl-hw .hw-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;border:var(--hw-border);border-radius:14px;background:var(--card);padding:clamp(14px,3vw,28px);margin:20px 0 35px}
+.hw-nav strong{display:block;margin-bottom:8px;font-size:1rem;color:var(--ink)}
+.stl-hw .hw-nav a{display:flex;align-items:baseline;line-height:1.35;gap:10px;padding:7px 0;font-size:.92rem;text-decoration:none;color:var(--ink)}
+.hw-nav b{font:600 .84rem var(--mono,monospace);min-width:1.1em;color:var(--accent)}
+.stl-hw .hw-nav a:hover span{text-decoration:underline;color:var(--accent)}
+.stl-hw .hw-task{border-top:var(--hw-border);padding-top:26px;scroll-margin-top:24px;margin:0 0 36px;min-width:0}
+.stl-hw .hw-task h3{font-size:clamp(1.25rem,2.7vw,1.55rem);line-height:1.24;margin:10px 0 14px}
+.stl-hw h4{margin:1em 0 .3em}
+.hw-top,.hw-links,.hw-src{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:.87rem;line-height:1.5;color:var(--muted)}
+.hw-top span{font-weight:600}
+.stl-hw .hw-src{justify-content:flex-start;font-size:.83rem;margin:0 0 20px;padding-left:13px;border-left:3px solid var(--accent)}
+.stl-hw .hw-src span{width:100%}
+.stl-hw details{background:var(--card);border:var(--hw-border);border-radius:10px;margin:20px 0 14px;min-width:0}
+.stl-hw summary{cursor:pointer;color:var(--accent);font-size:.95rem;font-weight:600;padding:12px 16px}
+html[data-theme] .stl-hw details .code{margin:0;border:0;border-top:var(--hw-border);border-radius:0 0 10px 10px}
+.stl-hw pre code{white-space:pre;overflow-wrap:normal}
+.stl-hw .hw-links a,.stl-hw .hw-src a,.stl-hw .hw-top a{color:var(--accent);text-underline-offset:3px}
+@media(max-width:680px){.stl-hw .hw-nav{grid-template-columns:minmax(0,1fr)}.stl-hw .hw-links{font-size:.8rem}}
+@media print{.hw-links,.hw-nav{display:none!important}.hw-task h3, .hw-top{break-after:avoid}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1645,91 +1667,227 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 
 <hr>
 <h2 id="homework-stl">Разбор домашней работы по STL</h2>
-<p>Задачи расположены в том же порядке, что и в домашнем задании. Текст и код разборов взяты из присланных конспектов; таймкоды убраны. Отличия от условий домашней работы отмечены отдельно.</p>
-<div class="note">Если полный разбор отсутствует в присланных файлах, это отмечено у задачи. У некоторых похожих задач формат ввода может различаться.</div>
-<h3>Контест «STL»</h3>
-<h3 id="homework-synonyms">A. Словарь синонимов</h3>
-<p>Сначала вводятся пары синонимов, затем одно слово; нужно вывести его пару. Заводим <code>map</code>: для пары $(x, y)$ записываем обе стороны. Всего $2n$ ключей. Лектор отмечает, что для этой задачи код короткий и памяти хватает.</p>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>map&lt;string, string&gt; syn;
-for (int i = 0; i &lt; n; i++) {
-    string x, y;
-    cin &gt;&gt; x &gt;&gt; y;
-    syn[x] = y;
-    syn[y] = x;
-}
-string w;
-cin &gt;&gt; w;
-cout &lt;&lt; syn[w];</code></pre></div>
+<div class="stl-hw"><p>12 задач из четырёх контестов Т‑Поколения за 2026/27 учебный год. Задачи идут в порядке домашней работы. Под каждым разбором можно раскрыть полную программу на C++17.</p><nav class="hw-nav" aria-label="Задачи домашней работы"><div><strong>C · STL</strong><a href="#homework-synonyms"><b>A</b><span>Словарь синонимов</span></a><a href="#homework-window"><b>B</b><span>Минимум на отрезке</span></a><a href="#homework-symmetric"><b>C</b><span>Симметрическая разность множеств</span></a><a href="#homework-files"><b>D</b><span>Личные дела</span></a><a href="#homework-lucky"><b>F</b><span>Счастливое число</span></a><a href="#homework-fish"><b>J</b><span>Вычислительная ихтиология</span></a></div><div><strong>C · Контейнеры</strong><a href="#homework-brackets"><b>B</b><span>Правильная скобочная последовательность</span></a><a href="#homework-postfix"><b>C</b><span>Постфиксная запись</span></a><a href="#homework-hairdresser"><b>H</b><span>Марсианская парикмахерская</span></a><a href="#homework-goblins"><b>K</b><span>Гоблины и очереди 2</span></a><a href="#homework-nearest"><b>B</b><span>Приближённый двоичный поиск</span></a></div><div><strong>C · Бинарный поиск</strong><a href="#homework-rating"><b>A</b><span>Рейтинг кавалеров</span></a></div><div><strong>BS · STL и жадности</strong></div></nav><section class="hw-task" id="homework-synonyms"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 01 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=1" target="_blank" rel="noopener">Условие ↗</a></div><h3>A. Словарь синонимов</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan10-dp-1.html#s7-2" target="_blank" rel="noopener">Яндекс Кружок · Синонимы</a></div>
+<p>Сначала вводятся пары синонимов, затем одно слово; нужно вывести его пару. Заводим <code>map</code>: для пары $(x, y)$ записываем обе стороны. Всего $2n$ ключей.</p><p>У каждого слова ровно один партнёр. После чтения пары оба возможных запроса уже имеют правильный ответ, а последующие пары его не изменят. Например, по слову <code>Goodbye</code> сразу находим <code>Bye</code>, хотя в исходной паре оно стояло вторым.</p><p>Построение требует $O(n\log n)$ сравнений строк, запрос — $O(\log n)$. Словарь хранит $2n$ записей.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3 id="homework-window">B. Минимум на отрезке</h3>
-<p>Задача <strong>RMQ</strong> (range minimum query) — минимум на отрезке. Существуют сложные оптимальные решения за $O(n+q)$, но они нереалистичны на практике; классические — за $O(n\log n+q)$ или $O(n+q\log n)$ — будут позже. Частный случай, решаемый просто, — <strong>скользящее окно</strong>: и левые, и правые границы запросов упорядочены по возрастанию.</p>
-<p>Тогда достаточно очереди с минимумом и двух указателей: сначала добавляем в очередь элементы до $R_1$, удаляем слева до $L_1$ — в очереди ровно отрезок $[L_1,R_1]$, получаем ответ; затем то же для $[L_2,R_2]$ и т. д. Для запросов, где один отрезок целиком внутри другого, метод не работает (после ответа на внутренний уже убран левый элемент внешнего, или наоборот).</p>
-<h3 id="homework-window-deque">8.1. Дек кандидатов </h3>
-<p>Есть изящная реализация на деке. Хранить будем только <em>кандидатов на минимум</em> — индексы элементов окна, которые ещё когда-нибудь могут оказаться минимумом. Если в окне после элемента $x$ стоит элемент не больше него, то $x$ никогда не будет минимумом (любое окно, содержащее $x$, содержит и этот элемент, пока $x$ не удалён слева). Поэтому значения кандидатов, если смотреть слева направо, <strong>возрастают</strong>, а минимум окна — самый левый кандидат.</p>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    map&lt;string, string&gt; syn;
+    while (n--) {
+        string a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        syn[a] = b;
+        syn[b] = a;
+    }
+    string word;
+    cin &gt;&gt; word;
+    cout &lt;&lt; syn.at(word) &lt;&lt; '\n';
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-window">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-window"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 02 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=2" target="_blank" rel="noopener">Условие ↗</a></div><h3>B. Минимум на отрезке</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan10-dp-1.html#s7-1" target="_blank" rel="noopener">Яндекс Кружок · Минимум в окне</a><a href="https://vmaiorov-collab.github.io/conspectus/parallel-bp/parallel-bp-zan3-linejnye.html#s8-1" target="_blank" rel="noopener">Яндекс Кружок · Дек кандидатов</a></div>
+<p>Окно длины $k$ сдвигается на одну позицию. Для массива <code>1 3 2 4 5 3 1</code> при $k=3$ получаем минимумы <code>1 2 2 3 1</code>.</p>
+<p><strong>Решение через STL.</strong> В <code>multiset</code> можно хранить все элементы окна и брать <code>*s.begin()</code>. При сдвиге удаляем одно вхождение через <code>s.erase(s.find(x))</code>. Вызов <code>s.erase(x)</code> удалил бы все копии. Это даёт $O(n\log(k+1))$ времени.</p>
+<h4 id="homework-window-deque">Линейное решение с деком</h4>
+<p>Пусть $i&lt;j$ и $a_i\ge a_j$. В каждом будущем окне, в котором ещё останется $i$, будет и $j$. Поэтому старый индекс $i$ можно отбросить даже при равенстве значений. Индексы и значения оставшихся кандидатов строго возрастают, а первый элемент даёт минимум.</p>
 <figure class="viz"><svg viewBox="0 0 760 190" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="hw-window-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker></defs><rect x="0" y="0" width="760" height="190" rx="14" fill="#141a24"/><text x="32" y="34" fill="#dfe7f1" font-size="18" font-weight="700" text-anchor="start">Окно и кандидаты на минимум</text><text x="32" y="86" fill="#9aa4b2" font-size="14" font-weight="400" text-anchor="start">массив</text><rect x="315" y="56" width="42" height="38" rx="6" fill="#1e2836" stroke="#33415a" stroke-width="1.5"/><text x="336.0" y="81" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">4</text><text x="336.0" y="110" fill="#9aa4b2" font-size="12" font-weight="400" text-anchor="middle">0</text><rect x="361" y="56" width="42" height="38" rx="6" fill="#27431f" stroke="#83c167" stroke-width="2"/><text x="382.0" y="81" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">1</text><text x="382.0" y="110" fill="#9aa4b2" font-size="12" font-weight="400" text-anchor="middle">1</text><rect x="407" y="56" width="42" height="38" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="428.0" y="81" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">2</text><text x="428.0" y="110" fill="#9aa4b2" font-size="12" font-weight="400" text-anchor="middle">2</text><rect x="453" y="56" width="42" height="38" rx="6" fill="#1e2836" stroke="#33415a" stroke-width="1.5"/><text x="474.0" y="81" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">5</text><text x="474.0" y="110" fill="#9aa4b2" font-size="12" font-weight="400" text-anchor="middle">3</text><rect x="499" y="56" width="42" height="38" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="520.0" y="81" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">3</text><text x="520.0" y="110" fill="#9aa4b2" font-size="12" font-weight="400" text-anchor="middle">4</text><text x="32" y="156" fill="#9aa4b2" font-size="14" font-weight="400" text-anchor="start">кандидаты</text><rect x="361" y="126" width="42" height="38" rx="6" fill="#27431f" stroke="#83c167" stroke-width="2"/><text x="382.0" y="151" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">1</text><rect x="407" y="126" width="42" height="38" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="428.0" y="151" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">2</text><rect x="453" y="126" width="42" height="38" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="474.0" y="151" fill="#dfe7f1" font-size="16" font-weight="700" text-anchor="middle">3</text><text x="736" y="151" fill="#9aa4b2" font-size="14" font-weight="400" text-anchor="end">индексы 1, 2, 4</text></svg><figcaption>Четвёрка (индекс 0) никогда не станет минимумом — правее лежит единица; пятёрка — потому что правее тройка. Минимум окна — самый левый кандидат ($1$).</figcaption></figure>
-<div class="timeline"><div class="step">Добавляем элемент $a_i$ справа: пока значение у конца дека не меньше $a_i$, выкидываем конец (мусор — $a_i$ его побеждает: он и правее, и не больше). Затем кладём индекс $i$ в конец.</div><div class="step">Удаляем слева: если индекс начала дека вышел за границу окна — выкидываем начало (иначе ничего не делаем: возможно, этот элемент уже был выкинут раньше).</div><div class="step">Минимум окна — значение по индексу в начале дека.</div></div>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="t">deque</span>&lt;<span class="t">int</span>&gt; dq;                       <span class="c">// индексы; значения a[dq[0]] &lt; a[dq[1]] &lt; ... (возрастают)</span>
-<span class="k">for</span> (<span class="t">int</span> i = <span class="n">0</span>; i &lt; n; ++i) {
-    <span class="k">while</span> (!dq.<span class="f">empty</span>() &amp;&amp; a[dq.<span class="f">back</span>()] &gt;= a[i]) dq.<span class="f">pop_back</span>();   <span class="c">// эти кандидаты «мёртвые»</span>
-    dq.<span class="f">push_back</span>(i);
-    <span class="k">if</span> (dq.<span class="f">front</span>() &lt;= i - w) dq.<span class="f">pop_front</span>();                      <span class="c">// вышел за окно длины w</span>
-    <span class="k">if</span> (i &gt;= w - <span class="n">1</span>) cout &lt;&lt; a[dq.<span class="f">front</span>()] &lt;&lt; <span class="s">" "</span>;                 <span class="c">// минимум окна [i-w+1, i]</span>
-}</code></pre></div>
-<p>Каждый элемент входит в дек и выходит из него не более одного раза — суммарно $O(n)$. В деке можно хранить и пары $(\text{индекс},\text{значение})$, это удобнее некоторым программистам.</p>
+<p>Сначала удаляем с начала устаревший индекс. С конца убираем все значения, которые не меньше нового, затем добавляем пару из индекса и значения. Вывод начинаем, когда набралось полное окно. Каждая пара добавляется один раз и удаляется максимум один раз. Получаем $O(n)$ времени и $O(k)$ памяти.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3 id="homework-symmetric">C. Симметрическая разность множеств</h3>
-<p>В присланных конспектах полного разбора этой задачи не обнаружено.</p>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-<h3 id="homework-files">D. Личные дела</h3>
-<p>В присланных конспектах полного разбора этой задачи не обнаружено.</p>
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    deque&lt;pair&lt;int, int&gt;&gt; q; // индекс и значение
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        cin &gt;&gt; x;
+        if (!q.empty() &amp;&amp; q.front().first &lt;= i - k)
+            q.pop_front();
+        while (!q.empty() &amp;&amp; q.back().second &gt;= x)
+            q.pop_back();
+        q.emplace_back(i, x);
+        if (i &gt;= k - 1)
+            cout &lt;&lt; q.front().second &lt;&lt; '\n';
+    }
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-symmetric">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-symmetric"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 03 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=3" target="_blank" rel="noopener">Условие ↗</a></div><h3>C. Симметрическая разность множеств</h3><div class="hw-src"><span>Авторский разбор по материалам занятий</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan5-stl.html#s5-1" target="_blank" rel="noopener">Т‑Поколение · Операции с set</a><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan2-linejnye.html#s4-1" target="_blank" rel="noopener">Т‑Поколение · Общие элементы двух массивов</a></div>
+<p>Вывести надо числа, которые есть ровно в одном из двух наборов. Ключевая деталь условия — внутри каждого набора могут быть повторы.</p>
+<p>Пусть даны <code>4 1 4 2</code> и <code>2 3 3</code>. После чтения в два <code>set</code> получим $\{1,2,4\}$ и $\{2,3\}$. Общая двойка вычёркивается, остаются три числа — <code>1 3 4</code>.</p>
+<p><strong>Что делает <code>set_symmetric_difference</code>.</strong> Сравниваем первые ещё не обработанные элементы отсортированных множеств. Если они совпали, пропускаем оба. Иначе меньший заведомо отсутствует в оставшейся части второго множества, поэтому записываем его и сдвигаем только его указатель. Когда один диапазон закончился, переписываем остаток другого.</p>
+<p>Каждое значение рассматривается один раз после удаления повторов. Итог уже отсортирован. Если множества равны, выводим только <code>0</code>. Для $N=n+m$ построение множеств занимает $O(N\log N)$ времени, слияние и память — $O(N)$.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3 id="homework-lucky">F. Счастливое число</h3>
-<p>В присланных конспектах полного разбора этой задачи не обнаружено.</p>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-<h3 id="homework-fish">J. Вычислительная ихтиология</h3>
-<div class="warn"><span class="lbl">Уточнение для контеста Т-Поколения</span><br>В оригинальном разборе ниже выводится последний момент, до которого Игорь успевал, поэтому в коде стоит <code>answer = t - 1</code>. В условии задачи J контеста 2026 года требуется первый момент, когда Игорь не успевает: для отправки решения замените эту строку на <code>answer = t</code>. Остальной разбор приведён без изменений.</div>
-<p>Игорь бегает между аквариумами; переход между соседними занимает 1 секунду. В аквариуме с $k$ рыбками следующая рыбка рождается через $1000 - k$ секунд, а при $k \ge 1000$ — каждую секунду. Нужно найти первый момент, когда Игорь не успевает к очередному рождению.</p><p>Не моделируем каждую секунду. Храним в <code>set</code> тройки (время следующего рождения, номер аквариума, число рыбок). Из множества берём минимальную, проверяем, успеваем ли добежать, и переставляем аквариум с новым временем рождения. Лектор оценивает число итераций сверху величиной порядка $1000^2$: через столько секунд два аквариума точно станут «полными».</p>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>// (время следующего рождения, номер аквариума, рыбок в нём)
-set&lt;tuple&lt;long long, int, int&gt;&gt; s;
-for (int i = 0; i &lt; n; i++)
-    s.insert({max(1LL, 1000LL - a[i]), i, a[i]});
-
-long long T = 0; int pos = 0;            // Игорь у первого аквариума в момент 0
-long long answer = -1;
-while (true) {
-    auto [t, idx, cnt] = *s.begin();
-    s.erase(s.begin());
-    if (llabs((long long)pos - idx) &gt; t - T) { answer = t - 1; break; }  // не успел
-    T = t; pos = idx; cnt++;
-    s.insert({T + max(1LL, 1000LL - cnt), idx, cnt});
-}
-cout &lt;&lt; answer;</code></pre></div>
-<div class="note"><span class="lbl">Пояснение</span><br>Ответ — момент рождения, к которому не успеваем, минус один. До него все рождения мы успевали, значит, все события в промежутке были обработаны.</div>
-
-<h3>Контест «Контейнеры»</h3>
-<h3 id="homework-brackets">Контейнеры, B. Правильная скобочная последовательность</h3>
-<p>Правильная скобочная последовательность (ПСП) определяется так: пустая — ПСП; если $S$ — ПСП, то и $(S)$, $[S]$, $\{S\}$ — ПСП (тип открывающей и закрывающей скобки совпадает); конкатенация ПСП — тоже ПСП. Нужно проверить, является ли заданная строка из скобок трёх видов ПСП.</p>
-<p><strong>Решение — стек.</strong> Идём слева направо. Открывающую скобку кладём в стек. На закрывающей: стек должен быть непуст, а на вершине — открывающая скобка того же типа; тогда снимаем её. Иначе ответ «нет» (можно сразу остановиться). В конце стек обязан быть пуст — иначе остались непарные открывающие.</p>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="t">bool</span> <span class="f">isBalanced</span>(<span class="k">const</span> <span class="t">string</span>&amp; s) {
-    <span class="t">stack</span>&lt;<span class="t">char</span>&gt; st;
-    <span class="k">for</span> (<span class="t">char</span> c : s) {
-        <span class="k">if</span> (c == <span class="s">'('</span> || c == <span class="s">'['</span> || c == <span class="s">'{'</span>) st.<span class="f">push</span>(c);
-        <span class="k">else</span> {
-            <span class="k">if</span> (st.<span class="f">empty</span>()) <span class="k">return</span> <span class="k">false</span>;
-            <span class="t">char</span> o = st.<span class="f">top</span>();
-            <span class="k">if</span> ((c == <span class="s">')'</span> &amp;&amp; o != <span class="s">'('</span>) || (c == <span class="s">']'</span> &amp;&amp; o != <span class="s">'['</span>) || (c == <span class="s">'}'</span> &amp;&amp; o != <span class="s">'{'</span>)) <span class="k">return</span> <span class="k">false</span>;
-            st.<span class="f">pop</span>();
+    set&lt;long long&gt; a, b;
+    for (auto* s : {&amp;a, &amp;b}) {
+        int n;
+        cin &gt;&gt; n;
+        while (n--) {
+            long long x;
+            cin &gt;&gt; x;
+            s-&gt;insert(x);
         }
     }
-    <span class="k">return</span> st.<span class="f">empty</span>();
-}</code></pre></div>
+    vector&lt;long long&gt; ans;
+    set_symmetric_difference(a.begin(), a.end(),
+                             b.begin(), b.end(),
+                             back_inserter(ans));
+    cout &lt;&lt; ans.size() &lt;&lt; '\n';
+    for (size_t i = 0; i &lt; ans.size(); ++i)
+        cout &lt;&lt; ans[i] &lt;&lt; (i + 1 == ans.size() ? '\n' : ' ');
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-files">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-files"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 04 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=4" target="_blank" rel="noopener">Условие ↗</a></div><h3>D. Личные дела</h3><div class="hw-src"><span>Авторский разбор по материалам занятий</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan5-stl.html#s3-8" target="_blank" rel="noopener">Т‑Поколение · Сравнение структур</a><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan9-stl.html#s7-2" target="_blank" rel="noopener">Яндекс Кружок · Сортировка структур</a></div>
+<p>Класс <code>10A</code> при строковом сравнении окажется раньше <code>9B</code>. Поэтому отделяем последнюю букву, а оставшуюся часть переводим в число. Дату рождения сохраняем строкой, чтобы не потерять начальные нули.</p>
+<p>Сортируем записи по тройке <strong>номер класса, буква, фамилия</strong>. Функция <code>tie</code> собирает эти поля в кортеж ссылок. Сравнение кортежей останавливается на первом различии, так что фамилия влияет на порядок только внутри класса. Однофамильцев внутри класса по условию нет.</p>
+<p>Например, получится порядок <code>9A Ivanov</code>, <code>9A Sidorov</code>, <code>9B Petrov</code>, <code>10A Andreev</code>. Во входе класс идёт после имени, а при выводе ставится первым. Сортировка выполняет $O(n\log n)$ сравнений, записи занимают $O(n)$ памяти при заданных ограничениях на длину строк.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    struct Student {
+        string surname, name, group, date;
+        int grade;
+        char letter;
+    };
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;Student&gt; a(n);
+    for (auto&amp; s : a) {
+        cin &gt;&gt; s.surname &gt;&gt; s.name &gt;&gt; s.group &gt;&gt; s.date;
+        s.grade = stoi(s.group.substr(0, s.group.size() - 1));
+        s.letter = s.group.back();
+    }
+    sort(a.begin(), a.end(), [](const Student&amp; x, const Student&amp; y) {
+        return tie(x.grade, x.letter, x.surname)
+             &lt; tie(y.grade, y.letter, y.surname);
+    });
+    for (const auto&amp; s : a)
+        cout &lt;&lt; s.group &lt;&lt; ' ' &lt;&lt; s.surname &lt;&lt; ' '
+             &lt;&lt; s.name &lt;&lt; ' ' &lt;&lt; s.date &lt;&lt; '\n';
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-lucky">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-lucky"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 05 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=6" target="_blank" rel="noopener">Условие ↗</a></div><h3>F. Счастливое число</h3><div class="hw-src"><span>Авторский разбор по материалам занятий</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan3-dva-ukazatelya.html#s6" target="_blank" rel="noopener">Яндекс Кружок · Пары с заданной суммой</a></div>
+<p>Считаем пары <em>индексов</em> $i&lt;j$ с суммой $k$. Например, в массиве <code>0 1 0</code> при $k=1$ обе позиции с нулём образуют пару с единицей. Ответ равен двум.</p>
+<p>Обозначим через $F(S)$ число пар с суммой не больше $S$. Все числа целые, поэтому нужный ответ равен</p>
+<div class="formula">$$F(k)-F(k-1).$$</div>
+<p>Сортируем массив один раз. Чтобы вычислить $F(S)$, ставим $l$ и $r$ на его края. Пока $l&lt;r$, возможны два случая.</p>
+<ul><li>Если $a_l+a_r\le S$, то левому элементу подходят все индексы от $l+1$ до $r$. Прибавляем $r-l$ и сдвигаем $l$ вправо.</li><li>Если $a_l+a_r&gt;S$, то даже наименьший оставшийся элемент слишком велик для $a_r$. Сдвигаем $r$ влево.</li></ul>
+<p>Каждый шаг полностью учитывает пары с одним удаляемым индексом. Повторы учитываются автоматически, а пары элемента с самим собой исключены. Для $10^5$ одинаковых чисел возможны $4\,999\,950\,000$ пар, поэтому счётчик имеет тип <code>long long</code>. На тест нужны $O(n\log n)$ времени и $O(n)$ памяти.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int tests;
+    cin &gt;&gt; tests;
+    while (tests--) {
+        int n;
+        long long k;
+        cin &gt;&gt; n &gt;&gt; k;
+        vector&lt;int&gt; a(n);
+        for (int&amp; x : a) cin &gt;&gt; x;
+        sort(a.begin(), a.end());
+
+        auto count_le = [&amp;](long long bound) {
+            long long ans = 0;
+            int l = 0, r = n - 1;
+            while (l &lt; r) {
+                if (1LL * a[l] + a[r] &lt;= bound) {
+                    ans += r - l;
+                    ++l;
+                } else {
+                    --r;
+                }
+            }
+            return ans;
+        };
+        cout &lt;&lt; count_le(k) - count_le(k - 1) &lt;&lt; '\n';
+    }
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-fish">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-fish"><div class="hw-top"><span>C · STL &nbsp; / &nbsp; 06 из 12</span><a href="https://algocourses.ru/files/c2026/25004.pdf#page=10" target="_blank" rel="noopener">Условие ↗</a></div><h3>J. Вычислительная ихтиология</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan10-dp-1.html#s7-3" target="_blank" rel="noopener">Яндекс Кружок · Аквариумы</a></div>
+<p>Вместо перебора секунд храним в <code>set</code> по одному ближайшему событию на аквариум. Запись содержит время рождения $t$, номер аквариума $i$ и текущее количество рыбок $f$. Номер нужен, чтобы одновременные события в разных местах не слились.</p>
+<p>Игорь начинает у первого аквариума в момент $0$. Пусть последняя запись была сделана у аквариума $p$ в момент $T$. Первое событие множества можно записать тогда и только тогда, когда $|i-p|\le t-T$. Это необходимое условие по скорости движения и достаточное, поскольку можно прийти раньше и подождать.</p>
+<p>Если успели, увеличиваем $f$ и назначаем следующее рождение на $t+\max(1000-f,1)$. Остальные события остаются прежними. Если два аквариума требуют записи в одну секунду, после первой записи на переход останется ноль секунд.</p>
+<div class="note"><strong>Что выводить в задаче J.</strong> В конспекте Яндекса выводится $t-1$. В Т‑Поколении требуется момент первого пропущенного рождения $t$. Для начальных количеств <code>996 1 994</code> Игорь успевает к первому аквариуму в момент 4 и к третьему в момент 6. Обратно за одну секунду он не добежит. Ответ — <strong>7</strong>.</div>
+<p>Для $m$ извлечений время равно $O((n+m)\log n)$, память — $O(n)$. Через $999+998+\dots+1=499\,500$ секунд все колонии уже рождают каждую секунду. До первой ошибки возможна максимум одна успешная запись в секунду, поэтому симуляция ограничена.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    set&lt;tuple&lt;long long, int, int&gt;&gt; events;
+    for (int i = 0; i &lt; n; ++i) {
+        int f;
+        cin &gt;&gt; f;
+        events.emplace(max(1000 - f, 1), i, f);
+    }
+    long long now = 0;
+    int pos = 0;
+    while (true) {
+        auto [t, i, f] = *events.begin();
+        events.erase(events.begin());
+        if (abs(pos - i) &gt; t - now) {
+            cout &lt;&lt; t &lt;&lt; '\n';
+            break;
+        }
+        now = t;
+        pos = i;
+        ++f;
+        events.emplace(t + max(1000 - f, 1), i, f);
+    }
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-brackets">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-brackets"><div class="hw-top"><span>C · Контейнеры &nbsp; / &nbsp; 07 из 12</span><a href="https://algocourses.ru/files/c2026/25001.pdf#page=2" target="_blank" rel="noopener">Условие ↗</a></div><h3>B. Правильная скобочная последовательность</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan5-zhadnye.html#s8-1" target="_blank" rel="noopener">Яндекс Кружок · Проверка скобок</a></div>
+<p>Правильная скобочная последовательность (ПСП) определяется так: пустая — ПСП; если $S$ — ПСП, то и $(S)$, $[S]$, $\{S\}$ — ПСП (тип открывающей и закрывающей скобки совпадает); конкатенация ПСП — тоже ПСП. Нужно проверить, является ли заданная строка из скобок трёх видов ПСП.</p>
+<p><strong>Решение — стек.</strong> Идём слева направо. Открывающую скобку кладём в стек. На закрывающей: стек должен быть непуст, а на вершине — открывающая скобка того же типа; тогда снимаем её. Иначе ответ «нет» (можно сразу остановиться). В конце стек обязан быть пуст — иначе остались непарные открывающие.</p>
+
 <div class="warn"><span class="lbl">Типичная ошибка</span><br>
-Нельзя «сопоставлять первую скобку с последней»: парной к первой открывающей может быть не последняя закрывающая, например в <code>[[]]()</code> (пример с доски): первой скобке <code>[</code> соответствует четвёртая, а не последняя.</div>
+Нельзя «сопоставлять первую скобку с последней»: парной к первой открывающей может быть не последняя закрывающая, например в <code>[[]]()</code> (пример с доски): первой скобке <code>[</code> соответствует четвёртая, а не последняя.</div><p>В программе в стек сразу кладём ожидаемую закрывающую скобку. Например, после <code>([</code> ждём <code>]</code>, поэтому в <code>([)]</code> ошибка видна уже на третьем символе. Пустая строка даёт <code>yes</code>. Время и память — $O(n)$.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3 id="homework-postfix">Контейнеры, C. Постфиксная запись</h3>
-<div class="note"><strong>Примечание:</strong> формат ввода в разборе может отличаться от условия домашней задачи.</div>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-<p>В <strong>постфиксной записи</strong> сначала идут числа, затем операция, которая применяется к двум последним числам. Например, <code>8 9 + 1 7 - *</code> означает: $8+9=17$, затем $1-7=-6$, затем $17\cdot(-6)=-102$. Запись гарантированно корректна, нужно вычислить значение.</p>
+    string s;
+    getline(cin, s);
+    stack&lt;char&gt; expected;
+    for (char c : s) {
+        if (c == '(') expected.push(')');
+        else if (c == '[') expected.push(']');
+        else if (c == '{') expected.push('}');
+        else {
+            if (expected.empty() || expected.top() != c) {
+                cout &lt;&lt; "no\n";
+                return 0;
+            }
+            expected.pop();
+        }
+    }
+    cout &lt;&lt; (expected.empty() ? "yes\n" : "no\n");
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-postfix">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-postfix"><div class="hw-top"><span>C · Контейнеры &nbsp; / &nbsp; 08 из 12</span><a href="https://algocourses.ru/files/c2026/25001.pdf#page=3" target="_blank" rel="noopener">Условие ↗</a></div><h3>C. Постфиксная запись</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan5-zhadnye.html#s8-2" target="_blank" rel="noopener">Яндекс Кружок · Постфиксная запись</a></div>
+<p>Стек хранит значения уже вычисленных подвыражений. Сначала читаем количество команд. Команда <code>0 x</code> добавляет число $x$. Команды <code>1</code>, <code>2</code> и <code>3</code> означают сложение, вычитание и умножение. Каждая из них заменяет два верхних значения одним результатом.</p>
 <figure class="viz"><svg viewBox="0 0 760 280" role="img" aria-label="Разбор постфиксной записи 8 9 + 1 7 - *" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="760" height="280" rx="14" fill="#141a24"/>
 <text x="32" y="34" text-anchor="start" font-family="sans-serif" font-size="18" fill="#dfe7f1" font-weight="700">Постфиксная запись: 8 9 + 1 7 - *</text>
@@ -1755,25 +1913,36 @@ cout &lt;&lt; answer;</code></pre></div>
 <path d="M150.0,172 Q360.0,232 570.0,172" fill="none" stroke="#c78bff" stroke-width="2.5"/>
 <text x="360" y="254" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#c78bff" font-weight="700">17 · (−6) = −102</text>
 </svg><figcaption>Доска (перерисовано): 8 9 + 1 7 - *: 8+9=17, 1−7=−6, 17·(−6)=−102.</figcaption></figure>
-<p><strong>Решение — стек чисел.</strong> Читаем токены как строки. Если токен — число, кладём его в стек. Если операция — снимаем два верхних числа $x$ (более раннее) и $y$ (более позднее), применяем операцию ($x+y$, $x-y$, $x\cdot y$) и кладём результат обратно.</p>
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="t">stack</span>&lt;<span class="t">long</span> <span class="t">long</span>&gt; st;
-<span class="t">string</span> t;
-<span class="k">while</span> (cin &gt;&gt; t) {
-    <span class="k">if</span> (t == <span class="s">"+"</span> || t == <span class="s">"-"</span> || t == <span class="s">"*"</span>) {
-        <span class="t">long</span> <span class="t">long</span> y = st.<span class="f">top</span>(); st.<span class="f">pop</span>();
-        <span class="t">long</span> <span class="t">long</span> x = st.<span class="f">top</span>(); st.<span class="f">pop</span>();      <span class="c">// x — более раннее число</span>
-        <span class="k">if</span> (t == <span class="s">"+"</span>) st.<span class="f">push</span>(x + y);
-        <span class="k">else</span> <span class="k">if</span> (t == <span class="s">"-"</span>) st.<span class="f">push</span>(x - y);
-        <span class="k">else</span> st.<span class="f">push</span>(x * y);
-    } <span class="k">else</span> {
-        st.<span class="f">push</span>(<span class="f">stoi</span>(t));                       <span class="c">// строка → число</span>
-    }
-}
-cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
-<div class="note"><span class="lbl">Перевод строки в число</span><br>
-В C++ нельзя написать <code>int(s)</code> для строки — будет ошибка компиляции (как в Python). Используйте <code>stoi</code> (в <code>int</code>), <code>stoll</code> (в <code>long long</code>, если числа могут быть больше $10^9$), <code>stod</code> (в <code>double</code>). Подробности — на cppreference.</div>
+<p><strong>Порядок при вычитании.</strong> Первым снимаем правый операнд $b$, затем левый $a$. В примере команда <code>2</code> даёт $1-7=-6$. Затем получаем $17\cdot(-6)=-102$.</p>
+<p>После каждой команды на вершине лежит значение последнего завершённого подвыражения. В конце остаётся одно число — ответ. Каждая команда требует $O(1)$ времени, всего $O(n)$ времени и $O(n)$ памяти.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3 id="homework-hairdresser">H. Марсианская парикмахерская</h3>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    stack&lt;long long&gt; st;
+    while (n--) {
+        int op;
+        cin &gt;&gt; op;
+        if (op == 0) {
+            long long x;
+            cin &gt;&gt; x;
+            st.push(x);
+            continue;
+        }
+        long long b = st.top(); st.pop();
+        long long a = st.top(); st.pop();
+        if (op == 1) st.push(a + b);
+        if (op == 2) st.push(a - b);
+        if (op == 3) st.push(a * b);
+    }
+    cout &lt;&lt; st.top() &lt;&lt; '\n';
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-hairdresser">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-hairdresser"><div class="hw-top"><span>C · Контейнеры &nbsp; / &nbsp; 09 из 12</span><a href="https://algocourses.ru/files/c2026/25001.pdf#page=9" target="_blank" rel="noopener">Условие ↗</a></div><h3>H. Марсианская парикмахерская</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan4-razbor.html#s1-5" target="_blank" rel="noopener">Т‑Поколение · Парикмахерская</a></div>
 <p><strong>Условие.</strong> Даны моменты прихода клиентов (по возрастанию) и для каждого — его «терпимость» (сколько людей перед собой он готов терпеть). Каждого клиента стригут ровно 20 минут. Клиент, придя, считает людей в парикмахерской, <em>включая того, кого стригут сейчас</em>; если их больше его терпимости, он сразу уходит. Если время окончания стрижки одного клиента совпадает со временем прихода другого, считается, что стрижка закончилась раньше. Нужно для каждого клиента вывести момент, когда он уйдёт.</p>
 <p><strong>Идея.</strong> Все времена переводим в минуты (например, $2{:}01$ — это $121$). Поддерживаем очередь тех, кто остался стричься, и храним в ней не момент прихода, а <strong>момент, когда клиент закончит стрижку</strong>. Для очередного клиента, пришедшего в момент $t$:</p>
 <ul>
@@ -1783,25 +1952,36 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 </ul>
 <figure class="viz"><svg viewBox="0 0 760 225" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="hw-hair-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/></marker></defs><rect x="0" y="0" width="760" height="225" rx="14" fill="#141a24"/><text x="380" y="24" text-anchor="middle" font-size="14" font-weight="400" fill="#dfe7f1">Парикмахерская: каждого стригут 20 минут; ушёл сразу, если людей перед ним больше терпимости</text><line x1="70" y1="150" x2="700" y2="150" stroke="#7c8aa0" stroke-width="2"/><line x1="87.0" y1="146" x2="87.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="87.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">60</text><line x1="155.0" y1="146" x2="155.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="155.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">80</text><line x1="223.0" y1="146" x2="223.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="223.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">100</text><line x1="291.0" y1="146" x2="291.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="291.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">120</text><line x1="359.0" y1="146" x2="359.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="359.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">140</text><line x1="427.0" y1="146" x2="427.0" y2="156" stroke="#7c8aa0" stroke-width="2"/><text x="427.0" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#9aa4b2">160</text><rect x="87.0" y="96" width="68.0" height="40" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="121.0" y="120.2" text-anchor="middle" font-size="12" font-weight="400" fill="#dfe7f1">клиент 1</text><rect x="291.0" y="96" width="68.0" height="40" rx="6" fill="#1d4257" stroke="#58c4dd" stroke-width="2"/><text x="325.0" y="120.2" text-anchor="middle" font-size="12" font-weight="400" fill="#dfe7f1">клиент 2</text><rect x="359.0" y="96" width="68.0" height="40" rx="6" fill="#27431f" stroke="#83c167" stroke-width="2"/><text x="393.0" y="120.2" text-anchor="middle" font-size="12" font-weight="400" fill="#dfe7f1">клиент 4</text><line x1="87.0" y1="74" x2="87.0" y2="96" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="291.0" y1="74" x2="291.0" y2="96" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="294.4" y1="68" x2="294.4" y2="96" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="297.79999999999995" y1="74" x2="297.79999999999995" y2="96" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="301.2" y1="68" x2="301.2" y2="96" stroke="#9aa4b2" stroke-width="1.5" stroke-dasharray="3 3"/><text x="294.4" y="52" text-anchor="middle" font-size="12" font-weight="400" fill="#fc6255">клиент 3 уходит сразу</text><text x="321.2" y="40" text-anchor="middle" font-size="12" font-weight="400" fill="#fc6255">клиент 5 уходит сразу</text><text x="297.79999999999995" y="205" text-anchor="middle" font-size="13" font-weight="400" fill="#83c167">клиент 4 приходит в 122, ждёт клиента 2 и выйдет в 140 + 20 = 160</text></svg><figcaption>Моменты прихода (пунктир) и стрижка. Клиент 3 в 121 видит перед собой клиента 2 (терпимость 0) и уходит; клиент 4 готов ждать троих и выходит в 160.</figcaption></figure>
 <p>Пример с записи: клиенты приходят в $60, 120, 121, 122, 123$ минут. Первый стрижётся до 80 и уходит в 80. Второй (терпимость 0) приходит, когда очередь пуста, и заканчивает в 140. Третий в 121 видит перед собой второго, а его терпимость 0 — уходит сразу, в 121. Четвёртый (терпимость 3) в 122 готов ждать и заканчивает в $140+20=160$ (а не в 142: сначала нужно дождаться второго). Пятый в 123 видит двоих при терпимости 0 и уходит сразу. Ответ: 80, 140, 121, 160, 123.</p>
-<div class="code"><div class="code-head"><span>псевдокод</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>функция парикмахерская(t[1..n], терпимость[1..n]):
-    очередь = пустая                         // моменты окончания стрижки
-    для i от 1 до n:
-        пока очередь не пуста и очередь.первый &lt;= t[i]:
-            очередь.убрать_первый()          // уже подстриглись и ушли
-        если размер(очередь) &gt; терпимость[i]:
-            ответ[i] = t[i]                  // ушёл сразу
-        иначе:
-            если очередь пуста: начало = t[i]
-            иначе:              начало = очередь.последний
-            конец = начало + 20
-            очередь.добавить_в_конец(конец)
-            ответ[i] = конец
-    вернуть ответ</code></pre></div>
-<p>Работает за $O(n)$: каждый клиент попадает в очередь и покидает её не более одного раза. Как пояснено на записи, терпимость 0 означает «не готов терпеть никого», а не «ждёт бесконечно»: клиент встанет в очередь только если перед ним в этот момент никого нет.</p>
 
-<h3 id="homework-goblins">Контейнеры, K. Гоблины и очереди 2</h3>
-<p>Очередь к врачу, три вида запросов: первый из очереди уходит (<code>-</code>); гоблин встаёт в конец (<code>+</code>); гоблин встаёт в <strong>середину</strong> (<code>*</code>) — после середины, если длина нечётна (ровно после «большей половины»). Вставка в произвольное место за $O(1)$ невозможна, но вставка именно в середину возможна.</p>
-<p><strong>Решение — два дека.</strong> Храним <code>left</code> — первую (большую) половину очереди и <code>right</code> — вторую. Инвариант: $|left|=|right|$ или $|left|=|right|+1$. Тогда:</p>
+<p>Работает за $O(n)$: каждый клиент попадает в очередь и покидает её не более одного раза. Как пояснено на записи, терпимость 0 означает «не готов терпеть никого», а не «ждёт бесконечно»: клиент встанет в очередь только если перед ним в этот момент никого нет.</p><p>В ответе переводим минуты обратно в часы и минуты с помощью целочисленного деления и остатка от деления на 60. Очередь занимает $O(n)$ памяти в худшем случае.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    queue&lt;long long&gt; ends;
+    while (n--) {
+        long long h, m;
+        size_t patience;
+        cin &gt;&gt; h &gt;&gt; m &gt;&gt; patience;
+        long long t = 60 * h + m;
+        while (!ends.empty() &amp;&amp; ends.front() &lt;= t)
+            ends.pop();
+        long long leave = t;
+        if (ends.size() &lt;= patience) {
+            leave = (ends.empty() ? t : ends.back()) + 20;
+            ends.push(leave);
+        }
+        cout &lt;&lt; leave / 60 &lt;&lt; ' ' &lt;&lt; leave % 60 &lt;&lt; '\n';
+    }
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-goblins">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-goblins"><div class="hw-top"><span>C · Контейнеры &nbsp; / &nbsp; 10 из 12</span><a href="https://algocourses.ru/files/c2026/25001.pdf#page=13" target="_blank" rel="noopener">Условие ↗</a></div><h3>K. Гоблины и очереди 2: Electric Boogaloo</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan4-razbor.html#s1-8" target="_blank" rel="noopener">Т‑Поколение · Невероятная очередь</a><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan5-zhadnye.html#s8-6" target="_blank" rel="noopener">Яндекс Кружок · Гоблины и очереди</a></div>
+<p>Команда <code>+</code> ставит гоблина в конец очереди, <code>*</code> — сразу после первых $\lceil n/2\rceil$ гоблинов, где $n$ — текущая длина. При <code>-</code> выводим номер первого гоблина и удаляем его.</p>
+<p><strong>Решение — два дека.</strong> Храним <code>left</code> — первую (не меньшую) половину очереди и <code>right</code> — вторую. Инвариант: $|left|=|right|$ или $|left|=|right|+1$. Тогда:</p>
 <ul>
 <li><code>-</code>: <code>left.pop_front()</code>; если после этого $|left|&lt;|right|$, то первый элемент <code>right</code> переносим в конец <code>left</code>;</li>
 <li><code>+</code>: <code>right.push_back(x)</code>, затем при $|right|>|left|$ переносим первый из <code>right</code> в конец <code>left</code>;</li>
@@ -1834,33 +2014,91 @@ cout &lt;&lt; st.<span class="f">top</span>();</code></pre></div>
 <text x="32" y="340" text-anchor="start" font-family="sans-serif" font-size="14" fill="#9aa4b2">После каждой операции вызываем это выравнивание; на каждый запрос — O(1) работы с деками.</text>
 </svg><figcaption>Доска (перерисовано): два дека left и right; операции «−», «+», «*» и выравнивание.</figcaption></figure>
 
-<div class="code"><div class="code-head"><span>C++</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code><span class="k">struct</span> Goblins {
-    <span class="t">deque</span>&lt;<span class="t">int</span>&gt; L, R;                       <span class="c">// L — первая половина (не меньше R), R — вторая</span>
-    <span class="t">void</span> <span class="f">fix</span>() {                           <span class="c">// восстанавливаем |L| = |R| или |L| = |R| + 1</span>
-        <span class="k">if</span> (R.<span class="f">size</span>() &gt; L.<span class="f">size</span>()) { L.<span class="f">push_back</span>(R.<span class="f">front</span>()); R.<span class="f">pop_front</span>(); }
+
+<p>Например, после <code>+ 1</code>, <code>+ 2</code>, <code>* 3</code> очередь равна <code>1 3 2</code>. Команда <code>* 4</code> вставляет четвёртого за центральным, получается <code>1 3 4 2</code>.</p>
+<p>Перед запросом разность размеров левой и правой частей равна 0 или 1. Каждый запрос уменьшает её на один. Только при разности $-1$ нужен перенос справа налево, который сразу даёт $1$. Порядок при переносе сохраняется. Один запрос занимает $O(1)$ времени, вся очередь — $O(n)$ памяти.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    deque&lt;int&gt; left, right;
+    while (n--) {
+        char op;
+        cin &gt;&gt; op;
+        if (op == '-') {
+            cout &lt;&lt; left.front() &lt;&lt; '\n';
+            left.pop_front();
+        } else {
+            int x;
+            cin &gt;&gt; x;
+            if (op == '+') right.push_back(x);
+            else right.push_front(x);
+        }
+        if (left.size() &lt; right.size()) {
+            left.push_back(right.front());
+            right.pop_front();
+        }
     }
-    <span class="t">void</span> <span class="f">plus</span>(<span class="t">int</span> x)  { R.<span class="f">push_back</span>(x);  <span class="f">fix</span>(); }   <span class="c">// в конец</span>
-    <span class="t">void</span> <span class="f">star</span>(<span class="t">int</span> x)  { R.<span class="f">push_front</span>(x); <span class="f">fix</span>(); }   <span class="c">// в середину</span>
-    <span class="t">int</span>  <span class="f">minus</span>()      { <span class="t">int</span> x = L.<span class="f">front</span>(); L.<span class="f">pop_front</span>(); <span class="f">fix</span>(); <span class="k">return</span> x; }  <span class="c">// первый уходит</span>
-};</code></pre></div>
-<p>Каждый запрос — $O(1)$, всё решение линейно. Встроенная операция вставки в середину вектора работала бы за $O(n)$ на запрос. (При разборе вставки «в конец» лектор сначала оговорилась и тут же поправилась: для «+» — <code>right.push_back</code>, для «*» — <code>right.push_front</code>, как выше. )</p>
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-nearest">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-nearest"><div class="hw-top"><span>C · Контейнеры &nbsp; / &nbsp; 11 из 12</span><a href="https://algocourses.ru/files/c2026/25001.pdf#page=2" target="_blank" rel="noopener">Условие ↗</a></div><h3>B. Приближённый двоичный поиск</h3><div class="hw-src"><span>По разбору из конспекта</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-c/parallel-c-zan4-razbor.html#s3-1" target="_blank" rel="noopener">Т‑Поколение · Ближайшее число</a></div>
+<p>Найти в массиве число, ближайшее по модулю разности к заданному $x$. Находим <code>lower_bound</code> — позицию <code>pos</code> первого элемента, не меньшего $x$. Ближайшее число — либо <code>a[pos]</code>, либо предыдущее <code>a[pos-1]</code>: предыдущее тоже может оказаться ближе. Например, для массива $2, 5$ и $x=3$ <code>lower_bound</code> указывает на 5, но ближайшее число — 2.</p>
 
-<h3>Контест «Бинарный поиск»</h3>
-<h3 id="homework-nearest">B. Приближённый двоичный поиск</h3>
-<p><strong>B. Ближайшее число.</strong> Найти в массиве число, ближайшее по модулю разности к заданному $x$. Находим <code>lower_bound</code> — позицию <code>pos</code> первого элемента, не меньшего $x$. Ближайшее число — либо <code>a[pos]</code>, либо предыдущее <code>a[pos-1]</code>: предыдущее тоже может оказаться ближе. Например, для массива $2, 5$ и $x=3$ <code>lower_bound</code> указывает на 5, но ближайшее число — 2.</p>
-<div class="code"><div class="code-head"><span>псевдокод</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>функция ближайшее(a[1..n], x):                 // a отсортирован
-    pos = первая позиция, где a[pos] &gt;= x         // lower_bound
-    лучший = ничего
-    если pos &lt;= n:  кандидат a[pos]
-    если pos &gt; 1:   кандидат a[pos-1]              // предыдущее тоже может быть ближе
-    вернуть кандидата с наименьшим |a - x|</code></pre></div>
-<p><strong>Вопрос из чата: почему именно <code>lower_bound</code>, а не <code>upper_bound</code>?</strong> <code>lower_bound</code> — первый элемент, <em>не меньший</em> $x$ (больше или равный), <code>upper_bound</code> — первый <em>строго больший</em>. Если число $x$ есть в массиве, <code>lower_bound</code> попадает ровно на него, и расстояние равно 0 — это сразу правильный ответ.</p>
-<div class="warn"><span class="lbl">Граничные случаи</span><br>Позиция <code>pos</code> может оказаться равной $n$ (все элементы меньше $x$) или 0 (все элементы не меньше $x$) — обе проверки в коде выше защищены условиями на границы.</div>
+<p>Слева от найденной границы все элементы меньше $x$, и ближайший среди них — самый правый. Справа все не меньше $x$, и ближайший — первый. При равенстве расстояний выбираем левый, то есть меньший. Так, для <code>1 3 5</code> и запроса <code>4</code> ответ равен 3.</p>
+<p>Если граница совпала с <code>begin()</code> или <code>end()</code>, доступен только один кандидат. Разность двух допустимых значений может достигать $4\cdot10^9$, поэтому вычисляем её в <code>long long</code>. Для $k$ запросов время с учётом чтения равно $O(n+k\log(n+1))$, память — $O(n)$.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
 
-<h3>Контест «STL и жадности»</h3>
-<h3 id="homework-rating">A. Рейтинг кавалеров</h3>
-<p>В присланных конспектах полного разбора этой задачи не обнаружено.</p>
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
+    int n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    vector&lt;long long&gt; a(n);
+    for (auto&amp; v : a) cin &gt;&gt; v;
+    while (k--) {
+        long long x;
+        cin &gt;&gt; x;
+        auto it = lower_bound(a.begin(), a.end(), x);
+        if (it == a.begin()) cout &lt;&lt; a.front();
+        else if (it == a.end()) cout &lt;&lt; a.back();
+        else if (x - *prev(it) &lt;= *it - x) cout &lt;&lt; *prev(it);
+        else cout &lt;&lt; *it;
+        cout &lt;&lt; '\n';
+    }
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a><a href="#homework-rating">Следующая задача →</a></div></section>
+<section class="hw-task" id="homework-rating"><div class="hw-top"><span>C · Бинарный поиск &nbsp; / &nbsp; 12 из 12</span><a href="https://algocourses.ru/files/c2026/25003.pdf#page=1" target="_blank" rel="noopener">Условие ↗</a></div><h3>A. Рейтинг кавалеров</h3><div class="hw-src"><span>Авторский разбор по материалам занятий</span><a href="https://vmaiorov-collab.github.io/olymp-notes/parallel-bs/parallel-bs-zan1-stl-zhadniki.html#s6" target="_blank" rel="noopener">Т‑Поколение · Компараторы</a><a href="https://vmaiorov-collab.github.io/conspectus/parallel-c/parallel-c-zan9-stl.html#s7-2" target="_blank" rel="noopener">Яндекс Кружок · Сортировка по нескольким полям</a></div>
+<p>Для каждого кандидата составим ключ, который можно сравнивать обычным лексикографическим порядком. Пусть $h$ — рост, $w$ — вес.</p>
+<ol><li>Меньшее расстояние $|h-180|$ лучше. Рост 179 и 181 даёт одинаковую оценку.</li><li>При равной оценке роста сначала идут все с $w\le75$, затем все с $w&gt;75$. В кортеже это флаг <code>w &gt; 75</code>, поскольку <code>false</code> меньше <code>true</code>.</li><li>Внутри каждой группы минимизируем $|w-75|$. До границы более тяжёлый кандидат лучше, после границы — более лёгкий.</li><li>Если первые три поля совпали, сравниваем имена по алфавиту.</li></ol>
+<div class="note"><strong>Почему важен флаг.</strong> При одинаковой оценке роста вес 65 предпочтительнее 76, хотя 76 ближе к 75. Для весов <code>77 65 75 76</code> верный порядок — <code>75 65 76 77</code>.</div>
+<p>Первое различающееся поле кортежа соответствует самому важному из ещё не разрешённых критериев. Поэтому достаточно одного вызова <code>sort</code>. Получаем $O(n\log n)$ сравнений и $O(n)$ записей в памяти. Выводим только имена.</p>
+<details><summary>Решение на C++17</summary><div class="code"><div class="code-head"><span>GNU C++17</span><button class="copy" type="button">копировать</button></div><pre class="hl"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;tuple&lt;int, bool, int, string&gt;&gt; ranking;
+    ranking.reserve(n);
+    while (n--) {
+        string name;
+        int h, w;
+        cin &gt;&gt; name &gt;&gt; h &gt;&gt; w;
+        ranking.emplace_back(abs(h - 180), w &gt; 75, abs(w - 75), name);
+    }
+    sort(ranking.begin(), ranking.end());
+    for (const auto&amp; row : ranking)
+        cout &lt;&lt; get&lt;3&gt;(row) &lt;&lt; '\n';
+}</code></pre></div></details><div class="hw-links"><a href="#homework-stl">↑ К списку задач</a></div></section>
+</div>
 <footer>
   По материалам Вячеслава Майорова.
 </footer>
